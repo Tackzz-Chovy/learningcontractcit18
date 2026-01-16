@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Learning Contract</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-main: #0b0b0b;
+      --bg-card: #141414;
+      --red-accent: #e10600;
+      --text-main: #f5f5f5;
+      --text-muted: #b5b5b5;
+      --shadow-soft: 0 20px 40px rgba(0,0,0,0.6);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #111 0%, #000 60%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    header {
+      padding: 4rem 1.5rem;
+      text-align: center;
+      position: relative;
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    header h1 span {
+      color: var(--red-accent);
+    }
+
+    header p {
+      margin-top: 1rem;
+      font-size: 1rem;
+      color: var(--text-muted);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 2rem 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    section {
+      background: linear-gradient(145deg, #171717, #0f0f0f);
+      padding: 2.2rem;
+      border-radius: 18px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+      transform: translateY(30px);
+      opacity: 0;
+      transition: all 0.7s ease;
+    }
+
+    section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(225,6,0,0.15),
+        transparent
+      );
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    section:hover::before {
+      opacity: 1;
+    }
+
+    section:hover {
+      transform: translateY(-10px) scale(1.02);
+    }
+
+    section h2 {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      color: var(--red-accent);
+      letter-spacing: 0.5px;
+    }
+
+    section p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      text-align: justify;
+    }
+
+    footer {
+      background: #070707;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+    }
+
+    footer p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    footer strong {
+      display: block;
+      margin-top: 0.5rem;
+      font-size: 1.05rem;
+      color: var(--text-main);
+      letter-spacing: 0.5px;
+    }
+
+    /* Floating red glow */
+    .glow {
+      position: fixed;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(225,6,0,0.15), transparent 70%);
+      top: -150px;
+      right: -150px;
+      z-index: -1;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(30px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2.1rem;
+      }
+
+      section {
+        padding: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glow"></div>
+
+  <header>
+    <h1>Learning <span>Contract</span></h1>
+    <p>Commitment to Growth, Discipline, and Academic Excellence</p>
+  </header>
+
+  <main>
+    <section class="reveal">
+      <h2>Expectations</h2>
+      <p>
+        I expect this course to provide a structured and engaging learning environment that strengthens my understanding of the subject matter. Through guided lessons, clear objectives, and meaningful activities, I aim to gain practical knowledge that I can apply both academically and professionally. I also expect consistent feedback and an atmosphere that encourages improvement and responsibility.
+      </p>
+    </section>
+
+    <section class="reveal">
+      <h2>Motivations</h2>
+      <p>
+        My motivation comes from my desire to continuously improve my skills and prepare myself for future career opportunities. Learning new concepts and overcoming challenges fuels my determination to succeed. This course serves as a foundation for building discipline, confidence, and a strong work ethic that will benefit me beyond the classroom.
+      </p>
+    </section>
+
+    <section class="reveal">
+      <h2>Contributions</h2>
+      <p>
+        I commit to actively participating in discussions, completing tasks on time, and maintaining professionalism throughout the course. I will take responsibility for my learning by staying organized, communicating effectively, and collaborating respectfully with peers. My goal is to contribute positively to the learning environment while maintaining academic integrity.
+      </p>
+    </section>
+
+    <section class="reveal">
+      <h2>Hindrances</h2>
+      <p>
+        Challenges such as time management, academic pressure, and external responsibilities may arise during the course. To address these, I will prioritize tasks, remain adaptable, and seek guidance when necessary. By staying focused and proactive, I aim to minimize obstacles and maintain consistent progress toward my learning goals.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Signed and Committed by</p>
+    <strong>Al John Chris H. Arellano</strong>
+  </footer>
+
+  <script>
+    // Smooth reveal animation on scroll
+    const sections = document.querySelectorAll(".reveal");
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = "1";
+          entry.target.style.transform = "translateY(0)";
+        }
+      });
+    }, { threshold: 0.2 });
+
+    sections.forEach(section => observer.observe(section));
+  </script>
+
+</body>
+</html>
